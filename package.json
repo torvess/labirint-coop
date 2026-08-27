@@ -1,0 +1,21 @@
+{
+  "name": "labirinto-coop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo cooperativo de labirinto com lanternas para dois jogadores.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}

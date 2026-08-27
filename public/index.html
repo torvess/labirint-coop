@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070a" />
+    <meta name="description" content="Labirinto cooperativo para duas pessoas, iluminado apenas pelas lanternas dos jogadores." />
+    <title>Entre Luzes — Labirinto Co-op</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Criar nova sala">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ENTRE LUZES</span>
+        </a>
+        <div class="room-actions">
+          <span class="room-label">SALA <strong id="room-code">----</strong></span>
+          <button id="copy-link" class="copy-button" type="button">Copiar convite</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">UM LABIRINTO · DUAS LANTERNAS</p>
+          <h1>Não atravesse<br /><em>sozinho.</em></h1>
+        </div>
+        <p class="intro">Encontre a luz do seu parceiro e cheguem juntos ao portal. O que você não ilumina permanece no escuro.</p>
+      </section>
+
+      <section class="game-card" aria-label="Área do jogo">
+        <div class="game-meta">
+          <div class="connection-status">
+            <span id="status-dot" class="status-dot"></span>
+            <div>
+              <strong id="status-title">Conectando...</strong>
+              <span id="status-detail">Preparando sua lanterna</span>
+            </div>
+          </div>
+          <div class="legend" aria-label="Legenda">
+            <span><i class="legend-dot coral"></i>JOGADOR 1</span>
+            <span><i class="legend-dot cyan"></i>JOGADOR 2</span>
+            <span><i class="legend-portal"></i>PORTAL</span>
+          </div>
+        </div>
+
+        <div id="canvas-wrap" class="canvas-wrap">
+          <canvas id="game" aria-label="Labirinto cooperativo"></canvas>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <div id="victory" class="victory" hidden>
+            <span>✦</span>
+            <strong>VOCÊS ENCONTRARAM O CAMINHO</strong>
+            <p>Um novo labirinto surge em <b id="countdown">5</b>...</p>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <p><kbd>WASD</kbd> ou <kbd>SETAS</kbd> para mover sua luz</p>
+          <p id="round-label">LABIRINTO 01</p>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="Controles de toque">
+        <button data-key="up" aria-label="Mover para cima">↑</button>
+        <button data-key="left" aria-label="Mover para esquerda">←</button>
+        <button data-key="down" aria-label="Mover para baixo">↓</button>
+        <button data-key="right" aria-label="Mover para direita">→</button>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/game.js"></script>
+  </body>
+</html>
