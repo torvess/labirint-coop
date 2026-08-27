@@ -46,45 +46,45 @@ function showToast(message) {
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
-    copyButton.textContent = 'Link copiado!';
-    setTimeout(() => { copyButton.textContent = 'Copiar convite'; }, 1800);
+    copyButton.textContent = 'Link copied!';
+    setTimeout(() => { copyButton.textContent = 'Copy invite'; }, 1800);
   } catch {
-    showToast(`Compartilhe o código ${roomCode}`);
+    showToast(`Share room code ${roomCode}`);
   }
 });
 
 const socket = io();
 socket.on('connect', () => {
   statusDot.className = 'status-dot';
-  statusTitle.textContent = 'Conectado';
-  statusDetail.textContent = 'Entrando na sala...';
+  statusTitle.textContent = 'Connected';
+  statusDetail.textContent = 'Joining the room...';
   socket.emit('join-room', roomCode, (response) => {
     if (!response?.ok) {
       statusDot.className = 'status-dot error';
-      statusTitle.textContent = 'Sala indisponível';
-      statusDetail.textContent = response?.error || 'Não foi possível entrar';
+      statusTitle.textContent = 'Room unavailable';
+      statusDetail.textContent = response?.error || 'Unable to join';
       showToast(statusDetail.textContent);
       return;
     }
     playerId = response.playerId;
-    showToast(`Você é o jogador ${response.playerNumber}`);
+    showToast(`You are player ${response.playerNumber}`);
   });
 });
 
 socket.on('disconnect', () => {
   playerId = null;
   statusDot.className = 'status-dot error';
-  statusTitle.textContent = 'Reconectando...';
-  statusDetail.textContent = 'A conexão foi interrompida';
+  statusTitle.textContent = 'Reconnecting...';
+  statusDetail.textContent = 'The connection was interrupted';
 });
 
 socket.on('game-state', (state) => {
   gameState = state;
   const ready = state.players.length === 2;
   statusDot.className = `status-dot${ready ? ' ready' : ''}`;
-  statusTitle.textContent = ready ? 'Dupla conectada' : 'Aguardando parceiro';
-  statusDetail.textContent = ready ? 'Encontrem o portal juntos' : 'Copie o convite e envie para alguém';
-  roundLabel.textContent = `LABIRINTO ${String(state.round).padStart(2, '0')}`;
+  statusTitle.textContent = ready ? 'Team connected' : 'Waiting for a partner';
+  statusDetail.textContent = ready ? 'Find the portal together' : 'Copy the invite and send it to someone';
+  roundLabel.textContent = `MAZE ${String(state.round).padStart(2, '0')}`;
   victory.hidden = !state.completed;
   if (state.completed && state.resetAt) countdown.textContent = Math.max(0, Math.ceil((state.resetAt - Date.now()) / 1000));
 });
@@ -242,12 +242,11 @@ function render(time) {
     if (self) {
       const lightRadius = Math.max(scale * 3.6, 90);
       cutLight(toScreenX(self.x), toScreenY(self.y), lightRadius);
-      const distance = partner ? Math.hypot(self.x - partner.x, self.y - partner.y) : Infinity;
-      if (partner && distance < 6.4) cutLight(toScreenX(partner.x), toScreenY(partner.y), lightRadius * 0.72, 0.72);
+      if (partner) cutLight(toScreenX(partner.x), toScreenY(partner.y), lightRadius, 0.92);
     }
     context.restore();
 
-    // O próprio jogador permanece legível no centro da lanterna.
+    // Keep the local player readable at the center of the flashlight.
     if (self) drawPlayer(self, true, time);
   }
   requestAnimationFrame(render);

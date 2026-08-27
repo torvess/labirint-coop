@@ -2,11 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { MAZE_HEIGHT, MAZE_WIDTH, generateMaze, isWalkable, movePlayer } = require('../game-state');
 
-test('gera o mesmo labirinto para a mesma semente', () => {
+test('generates the same maze for the same seed', () => {
   assert.deepEqual(generateMaze('SALA1'), generateMaze('SALA1'));
 });
 
-test('mantém bordas fechadas e pontos iniciais livres', () => {
+test('keeps borders closed and spawn points open', () => {
   const maze = generateMaze('BORDAS');
   assert.equal(maze.length, MAZE_HEIGHT);
   assert.equal(maze[0].length, MAZE_WIDTH);
@@ -16,7 +16,7 @@ test('mantém bordas fechadas e pontos iniciais livres', () => {
   assert.equal(maze[MAZE_HEIGHT - 2][MAZE_WIDTH - 2], 0);
 });
 
-test('impede o jogador de atravessar paredes', () => {
+test('prevents players from walking through walls', () => {
   const maze = Array.from({ length: 5 }, () => Array(5).fill(1));
   maze[1][1] = 0;
   const player = { x: 1.5, y: 1.5 };

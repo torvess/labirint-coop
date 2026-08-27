@@ -37,17 +37,17 @@ function emitRoom(room) {
 
 io.on('connection', (socket) => {
   socket.on('join-room', (rawCode, acknowledge = () => {}) => {
-    if (socket.data.roomCode) return acknowledge({ ok: false, error: 'Você já entrou em uma sala.' });
+    if (socket.data.roomCode) return acknowledge({ ok: false, error: 'You have already joined a room.' });
 
     const code = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    if (code.length < 4) return acknowledge({ ok: false, error: 'Código de sala inválido.' });
+    if (code.length < 4) return acknowledge({ ok: false, error: 'Invalid room code.' });
 
     let room = rooms.get(code);
     if (!room) {
       room = createRoom(code);
       rooms.set(code, room);
     }
-    if (room.players.size >= 2) return acknowledge({ ok: false, error: 'Esta sala já tem dois jogadores.' });
+    if (room.players.size >= 2) return acknowledge({ ok: false, error: 'This room already has two players.' });
 
     const takenNumbers = new Set([...room.players.values()].map((player) => player.number));
     const number = takenNumbers.has(1) ? 2 : 1;
@@ -105,7 +105,7 @@ setInterval(() => {
 }, 1000 / 30).unref();
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Labirinto Co-op disponível na porta ${PORT}`);
+  console.log(`Co-op Maze is running on port ${PORT}`);
 });
 
 module.exports = { app, server };

@@ -2,7 +2,7 @@
   "name": "labirinto-coop",
   "version": "1.0.0",
   "private": true,
-  "description": "Jogo cooperativo de labirinto com lanternas para dois jogadores.",
+  "description": "A cooperative flashlight maze game for two players.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

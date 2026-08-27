@@ -53,7 +53,7 @@ function generateMaze(seed) {
     stack.push([x + dx, y + dy]);
   }
 
-  // Algumas passagens extras deixam o labirinto menos linear sem quebrar as bordas.
+  // Extra passages make the maze less linear without breaking its borders.
   for (let y = 2; y < MAZE_HEIGHT - 2; y += 2) {
     for (let x = 2; x < MAZE_WIDTH - 2; x += 2) {
       if (random() < 0.12) grid[y][x] = 0;
@@ -101,7 +101,7 @@ function createRoom(code, round = 1) {
     code,
     round,
     maze,
-    // Células ímpares são sempre abertas pelo algoritmo de geração.
+    // Odd-numbered cells are always opened by the generation algorithm.
     exit: { x: 13.5, y: 9.5 },
     players: new Map(),
     completed: false,
