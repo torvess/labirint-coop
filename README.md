@@ -2,6 +2,8 @@
 
 Jogo web cooperativo para exatamente duas pessoas. Cada dupla compartilha uma sala, explora o mesmo labirinto em tempo real e precisa chegar junta ao portal central. A lanterna limita o campo de visão e o outro jogador só aparece quando está próximo.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Ftorvess%2Flabirint-coop)
+
 ## Rodar localmente
 
 Requer Node.js 20 ou mais recente.
